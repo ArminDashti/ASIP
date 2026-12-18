@@ -6,13 +6,13 @@ Minimal production SPA that shows the caller's IP, ASN, AS, and country from the
 
 - Node.js 22+ (local `npm run dev` / `npm run build`)
 - Docker (local/server deploy)
-- as-ip API with CORS enabled (production: `https://asip-api.xaigrok.ir`)
+- as-ip API with CORS enabled (production: `https://asip-api.armindashti.workers.dev`)
 
 ## Environment
 
 | Variable | Purpose | Default |
 |----------|---------|---------|
-| `VITE_AS_IP_BASE_URL` | as-ip API base URL | `https://asip-api.xaigrok.ir/api/v1` |
+| `VITE_AS_IP_BASE_URL` | as-ip API base URL | `https://asip-api.armindashti.workers.dev/api/v1` |
 
 Copy `.env.example` to `.env` for local overrides. Production builds use `.env.production` (and the Dockerfile build-arg).
 
@@ -40,10 +40,10 @@ Open `http://localhost:5173`. The API must allow origin `http://localhost:5173` 
 On the as-ip service, set:
 
 ```env
-CORS_ALLOWED_ORIGINS=http://localhost:5173,https://asip.xaigrok.ir
+CORS_ALLOWED_ORIGINS=http://localhost:5173,https://asip.armindashti.workers.dev
 ```
 
-Uses `github.com/gin-contrib/cors` (GET + OPTIONS). Redeploy as-ip after changing this so `asip-api.xaigrok.ir` sends `Access-Control-Allow-Origin`.
+Uses `github.com/gin-contrib/cors` (GET + OPTIONS). Redeploy as-ip after changing this so `asip-api.armindashti.workers.dev` sends `Access-Control-Allow-Origin`.
 
 ## Docker deploy
 

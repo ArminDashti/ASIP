@@ -3,13 +3,13 @@ FROM node:22-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci && npm install -D @types/node@22
+RUN npm ci
 
 COPY index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json ./
 COPY src ./src
 COPY .env.production ./
 
-ARG VITE_AS_IP_BASE_URL=https://asip-api.xaigrok.ir/api/v1
+ARG VITE_AS_IP_BASE_URL=https://asip-api.armindashti.workers.dev/api/v1
 ENV VITE_AS_IP_BASE_URL=$VITE_AS_IP_BASE_URL
 
 RUN npm run build
